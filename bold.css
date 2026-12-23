@@ -1,0 +1,156 @@
+/* eigenheimer.studio - bold layer.
+   Loaded after page.css, only on pages with <body class="bold">.
+   Tighter spacing, larger type, heavy ink lines, sections on ink.
+   Pages that do not link this file keep their current look. */
+
+.bold {
+  --section-pad: clamp(36px, 4.2vw, 60px);
+  /* distance from the window edge to the container, for full-width rows */
+  --edge: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+  background: #0F0F0F;
+  /* Archivo Black has one weight: no fake bold on top of it */
+  font-synthesis: none;
+}
+@media (max-width: 720px) { .bold { --edge: 20px; } }
+
+/* A section on ink. The tokens swap, so every rule in page.css follows. */
+.on-ink {
+  --paper: #0F0F0F;
+  --ink: #F1ECE2;
+  --bone: #0F0F0F;
+  --fg-muted: rgba(241, 236, 226, 0.72);
+  --rule: rgba(241, 236, 226, 0.25);
+  --accent-press: #D63A2F;
+}
+
+/* ── Header ────────────────────────────────────────────────── */
+.bold .site-header { border-bottom: 2px solid var(--rule); }
+@media (max-width: 760px) {
+  .bold .header-link { display: none; }
+  .bold .header-link--all { display: inline; }
+}
+@media (max-width: 360px) {
+  .bold .header-link--all > span[aria-hidden] { display: none; }
+}
+
+/* ── Sections and headings ─────────────────────────────────── */
+.bold .section { background: var(--paper, #F1ECE2); color: var(--ink); border-top: 2px solid var(--ink); }
+.bold .section-head { display: block; margin-bottom: clamp(20px, 2.4vw, 32px); }
+.bold .section-head .title-line {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(30px, 4vw, 56px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+  white-space: normal;
+}
+
+/* ── Hero ──────────────────────────────────────────────────── */
+.bold .section--hero { border-top: 0; padding-top: clamp(24px, 2.6vw, 36px); padding-bottom: clamp(28px, 3vw, 40px); }
+.bold .hero-eyebrow { margin-bottom: clamp(18px, 2vw, 26px); font-size: 14px; letter-spacing: 0; text-transform: none; }
+.bold .hero-headline { font-size: clamp(44px, 7.1vw, 92px); line-height: 0.96; letter-spacing: -0.03em; text-wrap: wrap; }
+.bold .hero-foot { margin-top: clamp(22px, 2.4vw, 34px); }
+.bold .hero-sub { font-weight: 500; }
+
+/* ── Three steps, full width, the first one in red ─────────── */
+/* The one place with numbered items: the order matters here. */
+.bold .section--steps { padding: 0; border-top: 0; }
+.steps3 {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1.25fr;
+  grid-template-rows: auto auto 1fr auto;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.step3 {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  row-gap: 14px;
+  padding: 28px 32px 34px;
+  border-right: 2px solid var(--ink);
+}
+.step3:first-child { --ink: #fff; --fg-muted: #fff; padding-left: var(--edge); background: var(--signal); border-right-color: var(--signal); }
+.step3:last-child { padding-right: var(--edge); border-right: 0; }
+.step3 p { margin: 0; text-wrap: pretty; }
+.step3 .when { font-size: 14px; font-weight: 600; color: var(--fg-muted); }
+.step3 .name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(36px, 4.4vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-transform: lowercase;
+  color: var(--ink);
+  margin: 0;
+}
+.step3 .desc { font-size: 17px; line-height: 1.5; color: var(--ink); }
+.step3 .result { font-size: 17px; line-height: 1.45; font-weight: 600; color: var(--ink); padding-top: 14px; border-top: 2px solid var(--ink); }
+.step3 .result span { display: block; font-size: 14px; font-weight: 500; color: var(--fg-muted); }
+@media (min-width: 861px) {
+  .step3:first-child .name { font-size: clamp(48px, 6vw, 84px); }
+}
+@media (max-width: 860px) {
+  .steps3 { grid-template-columns: 1fr; grid-template-rows: none; }
+  .step3, .step3:first-child, .step3:last-child {
+    grid-row: auto;
+    grid-template-rows: none;
+    padding: 22px var(--edge) 26px;
+    border-right: 0;
+  }
+  .step3 + .step3 { border-top: 2px solid var(--ink); }
+}
+
+/* ── Questions with the answers in view ────────────────────── */
+.qa { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin: 0; }
+.qa div { border-top: 2px solid var(--ink); padding: 16px 0 24px; }
+.qa dt { font-size: clamp(20px, 1.9vw, 25px); font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+.qa dd { margin: 8px 0 0; line-height: 1.5; max-width: 52ch; }
+
+/* ── Talks ─────────────────────────────────────────────────── */
+.talks { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px 48px; align-items: center; }
+.bold .talks .section-head { margin: 0; }
+.bold .talks .title-line { font-size: clamp(38px, 6vw, 84px); }
+.talks .btn-cta { margin-top: 20px; }
+
+/* ── Larger organisations ──────────────────────────────────── */
+.part-headline {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  max-width: none;
+  margin: 0 0 28px;
+  text-wrap: balance;
+}
+.part-body { font-size: 16px; line-height: 1.55; max-width: 52ch; }
+.bold .whofor { gap: 48px; }
+.bold .whofor li { padding: 11px 0; max-width: none; font-weight: 500; }
+.bold .whofor .path-lead { margin: 0 0 var(--s-4); }
+.bold .whofor-note { margin-top: 24px; }
+.bold .diff { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.bold .diff-row { display: block; border-top: 2px solid var(--ink); border-bottom: 0; padding: 18px 0 0; }
+.bold .diff-row .head { margin-bottom: 14px; min-height: 2.1em; }
+.bold .proof { gap: 24px; }
+.bold .proof--refs .quote { max-width: 70ch; }
+.bold .faq { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; border-top: 0; align-items: start; }
+.bold .faq details { border-top: 2px solid var(--ink); border-bottom: 0; }
+.bold .faq summary { padding: 15px 0; font-size: 18px; }
+
+/* ── Closing block and footer ──────────────────────────────── */
+.bold .final { padding: clamp(40px, 5vw, 72px) 0; }
+.bold .final h2 { font-size: clamp(60px, 13vw, 190px); margin-bottom: 24px; }
+.bold .final .sub { margin-bottom: 26px; }
+.bold .site-footer { padding: 36px 0 28px; }
+.bold .site-footer .legal { margin-top: 28px; }
+
+@media (max-width: 860px) {
+  .qa, .talks, .bold .diff, .bold .faq { grid-template-columns: 1fr; }
+  .bold .diff { gap: 22px; }
+  .bold .diff-row .head { min-height: 0; margin-bottom: 8px; }
+}
+@media (max-width: 720px) { .bold .whofor { grid-template-columns: 1fr; gap: 28px; } }
