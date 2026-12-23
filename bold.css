@@ -13,6 +13,9 @@
 }
 @media (max-width: 720px) { .bold { --edge: 20px; } }
 
+/* short pages: no light strip under the footer */
+html:has(> .bold) { background: #0F0F0F; }
+
 /* A section on ink. The tokens swap, so every rule in page.css follows. */
 .on-ink {
   --paper: #0F0F0F;
@@ -53,54 +56,68 @@
 .bold .hero-foot { margin-top: clamp(22px, 2.4vw, 34px); }
 .bold .hero-sub { font-weight: 500; }
 
-/* ── Three steps, full width, the first one in red ─────────── */
-/* The one place with numbered items: the order matters here. */
-.bold .section--steps { padding: 0; border-top: 0; }
-.steps3 {
+/* ── Offer: the call in red, four separate blocks beside it ── */
+.bold .section--offer { padding: 0; border-top: 0; }
+.offer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.offer .when { font-size: 14px; font-weight: 600; color: var(--fg-muted); margin: 0; }
+.offer .name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(30px, 2.9vw, 42px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-transform: lowercase;
+  text-wrap: balance;
+  color: var(--ink);
+  margin: 0;
+}
+.offer .desc { font-size: 17px; line-height: 1.5; color: var(--ink); margin: 0; text-wrap: pretty; }
+.offer-start {
+  --ink: #fff;
+  --fg-muted: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 28px 32px 34px var(--edge);
+  background: var(--signal);
+}
+.offer-start .name { font-size: clamp(44px, 5.4vw, 76px); line-height: 0.95; }
+.offer-start .desc { font-size: 19px; }
+.offer-link { padding: 12px 0; font-size: 19px; font-weight: 700; color: #fff; border-bottom: 2px solid #fff; }
+.offer-link:hover, .offer-link:active { color: #0F0F0F; border-color: #0F0F0F; }
+.offer-start :focus-visible { outline-color: #fff; }
+.blocks {
   display: grid;
-  grid-template-columns: 1.25fr 1fr 1.25fr;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto 1fr auto auto auto 1fr auto;
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.step3 {
+.block {
   display: grid;
-  grid-row: 1 / -1;
+  grid-row: span 4;
   grid-template-rows: subgrid;
-  row-gap: 14px;
-  padding: 28px 32px 34px;
-  border-right: 2px solid var(--ink);
+  row-gap: 12px;
+  padding: 26px 32px 28px;
+  background: var(--paper, #F1ECE2);
 }
-.step3:first-child { --ink: #fff; --fg-muted: #fff; padding-left: var(--edge); background: var(--signal); border-right-color: var(--signal); }
-.step3:last-child { padding-right: var(--edge); border-right: 0; }
-.step3 p { margin: 0; text-wrap: pretty; }
-.step3 .when { font-size: 14px; font-weight: 600; color: var(--fg-muted); }
-.step3 .name {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(36px, 4.4vw, 60px);
-  line-height: 1;
-  letter-spacing: -0.025em;
-  text-transform: lowercase;
-  color: var(--ink);
-  margin: 0;
+.block:nth-child(odd) { border-right: 2px solid var(--ink); }
+.block:nth-child(even) { padding-right: var(--edge); }
+.block:nth-child(n + 3) { border-top: 2px solid #0F0F0F; }
+.block .result { font-size: 16px; line-height: 1.45; font-weight: 600; color: var(--ink); margin: 0; padding-top: 12px; border-top: 2px solid var(--ink); }
+.block .result span { display: block; font-size: 14px; font-weight: 500; color: var(--fg-muted); }
+@media (max-width: 960px) {
+  .offer { grid-template-columns: 1fr; }
+  .offer-start { padding: 22px var(--edge) 26px; }
+  .block { padding: 22px var(--edge) 26px; }
 }
-.step3 .desc { font-size: 17px; line-height: 1.5; color: var(--ink); }
-.step3 .result { font-size: 17px; line-height: 1.45; font-weight: 600; color: var(--ink); padding-top: 14px; border-top: 2px solid var(--ink); }
-.step3 .result span { display: block; font-size: 14px; font-weight: 500; color: var(--fg-muted); }
-@media (min-width: 861px) {
-  .step3:first-child .name { font-size: clamp(48px, 6vw, 84px); }
-}
-@media (max-width: 860px) {
-  .steps3 { grid-template-columns: 1fr; grid-template-rows: none; }
-  .step3, .step3:first-child, .step3:last-child {
-    grid-row: auto;
-    grid-template-rows: none;
-    padding: 22px var(--edge) 26px;
-    border-right: 0;
-  }
-  .step3 + .step3 { border-top: 2px solid var(--ink); }
+@media (max-width: 720px) {
+  .blocks { grid-template-columns: 1fr; grid-template-rows: none; }
+  .block { grid-row: auto; grid-template-rows: none; }
+  .block:nth-child(odd) { border-right: 0; }
+  .block + .block { border-top: 2px solid #0F0F0F; }
 }
 
 /* ── Questions with the answers in view ────────────────────── */
@@ -108,6 +125,12 @@
 .qa div { border-top: 2px solid var(--ink); padding: 16px 0 24px; }
 .qa dt { font-size: clamp(20px, 1.9vw, 25px); font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
 .qa dd { margin: 8px 0 0; line-height: 1.5; max-width: 52ch; }
+
+/* ── About ─────────────────────────────────────────────────── */
+.bold .about { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; }
+.bold .about-name { font-size: clamp(38px, 6vw, 84px); line-height: 0.95; }
+.bold .about-lead { font-weight: 500; }
+@media (max-width: 720px) { .bold .about { grid-template-columns: 1fr; gap: 24px; } }
 
 /* ── Talks ─────────────────────────────────────────────────── */
 .talks { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px 48px; align-items: center; }
