@@ -135,6 +135,7 @@ html:has(> .bold) { background: #0F0F0F; }
 }
 
 /* ── Questions with the answers in view ────────────────────── */
+.bold .section-lead { font-size: 17px; margin: -8px 0 24px; }
 .qa { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin: 0; }
 .qa div { border-top: 2px solid var(--ink); padding: 16px 0 24px; }
 .qa dt { font-size: clamp(20px, 1.9vw, 25px); font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
